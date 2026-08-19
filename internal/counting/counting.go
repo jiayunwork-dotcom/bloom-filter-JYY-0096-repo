@@ -114,6 +114,12 @@ func (cf *CountingFilter) Remove(data []byte) error {
 			return ErrUnderflow
 		}
 	}
+	// Decrement all
+	for _, pos := range positions {
+		v := cf.getCounter(pos)
+		cf.setCounter(pos, v-1)
+	}
+	cf.count--
 	return nil
 }
 
